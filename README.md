@@ -14,7 +14,7 @@
 
 贴一个公开仓库链接，或说说你要解决的问题。`github-diaocha` 会比较候选项目、核对版本，给出能点开验证的源码链接。
 
-## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例 · 排查升级报错
+## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例
 
 > **你的提问**
 >
@@ -49,10 +49,12 @@
 把下面的提示词复制给支持 Skills 的 Agent。
 
 ```text
-请从 GitHub 把
-IIMovoMII/github-diaocha
-安装到用户级 Skills 目录。
-装好后请验证，并教我怎么用。
+请安装这个 Skill。
+
+GitHub 用户 IIMovoMII
+仓库 github-diaocha
+
+装好后请验证并演示用法。
 ```
 
 <details>
@@ -61,8 +63,8 @@ IIMovoMII/github-diaocha
 ```text
 请检查 github-diaocha
 是否有新版本。
-如有，请按原方式更新，
-保留本地修改并验证能否调用。
+如有，请保留本地修改，
+更新后验证能否调用。
 ```
 
 默认只读，可使用助手已有的 GitHub 工具或公开网页。运行 [PowerShell 查询示例](references/github.md) 需要先登录 GitHub CLI。
