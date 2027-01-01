@@ -16,13 +16,11 @@
 
 ## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例
 
-> **你的提问**
->
-> 用 `github-diaocha` 帮我查一下，HTTPX 从 0.27.2 升到 0.28.1 后，为什么 `AsyncClient` 不再接受 `proxies`？该怎么改？
+<img src="./.github/art/ask.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **你的提问**\
+用 `github-diaocha` 查一下，HTTPX 从 0.27.2 升到 0.28.1 后，`AsyncClient` 为什么不再接受 `proxies`？怎么改？
 
-**Agent 的回答**
-
-**HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 `proxies` 参数。** 如果所有请求都走同一个代理，只需改一个参数名。
+<img src="./.github/art/answer.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **Agent 的回答**\
+HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 `proxies` 参数。如果所有请求共用一个代理，把参数名改成 `proxy` 即可。
 
 ```diff
 - httpx.AsyncClient(proxies=proxy_url)
