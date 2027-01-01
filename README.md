@@ -14,9 +14,13 @@
 
 贴一个公开仓库链接，或说说你要解决的问题。`github-diaocha` 会比较候选项目、核对版本，给出能点开验证的源码链接。
 
-## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> 一次真实调查
+## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例 · 排查升级报错
 
-> HTTPX 从 0.27.2 升到 0.28.1，为什么 `AsyncClient` 不认 `proxies` 了？
+> **你的提问**
+>
+> 用 `github-diaocha` 帮我查一下，HTTPX 从 0.27.2 升到 0.28.1 后，为什么 `AsyncClient` 不再接受 `proxies`？该怎么改？
+
+**Agent 的回答**
 
 **HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 `proxies` 参数。** 如果所有请求都走同一个代理，只需改一个参数名。
 
@@ -40,23 +44,25 @@
 
 <a name="install"></a>
 
-## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/install.svg"> 安装到 Codex
+## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/install.svg"> 安装到 Agent
 
-在 PowerShell 7 或 Bash 中运行。已有同名目录时，先核对来源。
+把下面的提示词复制给支持 Skills 的 Agent。
 
-```sh
-git clone https://github.com/IIMovoMII/github-diaocha.git "$HOME/.agents/skills/github-diaocha"
+```text
+请帮我安装 github-diaocha。
+https://github.com/IIMovoMII/github-diaocha
+
+请安装到你的用户级 Skills 目录。
+装好后，请验证安装结果并告诉我怎么调用。
 ```
 
-打开新会话，输入 `$github-diaocha` 加上你的问题，或直接描述需求让助手自动选择。
-
 <details>
-<summary><strong>更新与工具要求</strong></summary>
+<summary><strong>更新提示词与工具要求</strong></summary>
 
-通过 Git 安装后，运行以下命令更新。
-
-```sh
-git -C "$HOME/.agents/skills/github-diaocha" pull --ff-only
+```text
+请检查 github-diaocha 有没有新版本。
+如果有，请按原安装方式更新，保留本地修改。
+更新后，确认这个 Skill 仍然可以调用。
 ```
 
 默认只读，可使用助手已有的 GitHub 工具或公开网页。运行 [PowerShell 查询示例](references/github.md) 需要先登录 GitHub CLI。
@@ -66,6 +72,8 @@ git -C "$HOME/.agents/skills/github-diaocha" pull --ff-only
 <a name="prompts"></a>
 
 ## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/prompt.svg"> 试试这样问
+
+如果你的 Agent 不支持 `$github-diaocha` 这种写法，可以直接说「用 github-diaocha 帮我……」。
 
 <details>
 <summary><strong>找方案</strong>　哪些工具能离线处理中文文档？</summary>
