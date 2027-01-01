@@ -17,7 +17,7 @@
 ## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例
 
 <img src="./.github/art/ask.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **你的提问**\
-HTTPX 升级后 `proxies` 报错，怎么改？
+HTTPX 升级后 `proxies` 怎么改？
 
 <img src="./.github/art/answer.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **Agent 的回答**\
 HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 [`proxies`](https://github.com/encode/httpx/blob/609df7ecc0f7cb10a1c998aa9c269bba77337c5f/httpx/_client.py#L1386-L1388) 参数。如果所有请求都走同一个代理，把参数名改成 `proxy` 就行。
