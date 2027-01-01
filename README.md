@@ -17,28 +17,17 @@
 ## <img alt="" width="26" height="26" align="absmiddle" src="./.github/art/trace.svg"> Skill 使用示例
 
 <img src="./.github/art/ask.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **你的提问**\
-用 `github-diaocha` 查一下，HTTPX 从 0.27.2 升到 0.28.1 后，`AsyncClient` 为什么不再接受 `proxies`？怎么改？
+HTTPX 升级后 `proxies` 报错，怎么改？
 
 <img src="./.github/art/answer.svg" width="22" height="22" align="absmiddle" alt="">&nbsp; **Agent 的回答**\
-HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 `proxies` 参数。如果所有请求共用一个代理，把参数名改成 `proxy` 即可。
+HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除了 [`proxies`](https://github.com/encode/httpx/blob/609df7ecc0f7cb10a1c998aa9c269bba77337c5f/httpx/_client.py#L1386-L1388) 参数。如果所有请求都走同一个代理，把参数名改成 `proxy` 就行。
 
 ```diff
 - httpx.AsyncClient(proxies=proxy_url)
 + httpx.AsyncClient(proxy=proxy_url)
 ```
 
-<details>
-<summary><strong>查看证据</strong>　源码和发布记录</summary>
-
-| 版本 | 源码与发布记录 |
-| :--- | :--- |
-| `0.27.2` | [第 1386–1388 行](https://github.com/encode/httpx/blob/609df7ecc0f7cb10a1c998aa9c269bba77337c5f/httpx/_client.py#L1386-L1388) 同时列出了 `proxy`、`proxies` 和 `mounts`。 |
-| `0.28.0` | [发布说明](https://github.com/encode/httpx/releases/tag/0.28.0) 明确记录了移除已弃用的 `proxies` 参数。 |
-| `0.28.1` | [AsyncClient 定义](https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/httpx/_client.py#L1307) 和 [构造函数](https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/httpx/_client.py#L1353-L1375) 显示 `proxy` 和 `mounts` 仍在，`proxies` 已移除。 |
-
-如果原来传入的是按协议或域名分流的字典，可用 `mounts` 配置不同的传输方式。上面的单代理改法不适用。
-
-</details>
+如果你之前传的是代理字典，改用 [`mounts`](https://github.com/encode/httpx/blob/26d48e0634e6ee9cdc0533996db289ce4b430177/httpx/_client.py#L1353-L1375) 按协议或域名分别配置代理。
 
 <a name="install"></a>
 
@@ -47,22 +36,14 @@ HTTPX 在 [0.28.0](https://github.com/encode/httpx/releases/tag/0.28.0) 移除�
 把下面的提示词复制给支持 Skills 的 Agent。
 
 ```text
-请安装这个 Skill。
-
-GitHub 用户 IIMovoMII
-仓库 github-diaocha
-
-装好后请验证并演示用法。
+请从 GitHub 安装 IIMovoMII/github-diaocha，验证后演示用法。
 ```
 
 <details>
 <summary><strong>更新提示词与工具要求</strong></summary>
 
 ```text
-请检查 github-diaocha
-是否有新版本。
-如有，请保留本地修改，
-更新后验证能否调用。
+请检查 github-diaocha 是否有新版，如有就保留本地修改并更新，完成后验证能否调用。
 ```
 
 默认只读，可使用助手已有的 GitHub 工具或公开网页。运行 [PowerShell 查询示例](references/github.md) 需要先登录 GitHub CLI。
@@ -79,8 +60,7 @@ GitHub 用户 IIMovoMII
 <summary><strong>找方案</strong>　哪些工具能离线处理中文文档？</summary>
 
 ```text
-$github-diaocha 找能在 Windows 离线运行的 Markdown 转 PDF 工具。
-比较中文字体、目录书签和安装成本，推荐一个，附上维护依据。
+$github-diaocha 推荐一款能在 Windows 离线把 Markdown 转成 PDF 的工具，要求支持中文和目录书签。
 ```
 
 </details>
@@ -89,8 +69,7 @@ $github-diaocha 找能在 Windows 离线运行的 Markdown 转 PDF 工具。
 <summary><strong>做选型</strong>　现有项目值得换技术栈吗？</summary>
 
 ```text
-$github-diaocha 我们的 Python 服务在用 requests，准备增加异步请求。
-比较 HTTPX 和 aiohttp，说明迁移代价，以及什么情况下留在原方案更合适。
+$github-diaocha 我用 requests，想加异步请求。比较 HTTPX 和 aiohttp 的迁移成本，值得换吗？
 ```
 
 </details>
@@ -99,8 +78,7 @@ $github-diaocha 我们的 Python 服务在用 requests，准备增加异步请�
 <summary><strong>查版本与源码</strong>　复现上面的 HTTPX 调查</summary>
 
 ```text
-$github-diaocha 对比 encode/httpx 的 0.27.2 与 0.28.1。
-AsyncClient 的 proxies 参数在哪一版被移除？给出最小改法、发布说明和源码行链接。
+$github-diaocha 查查 HTTPX 哪版移除了 AsyncClient 的 proxies 参数，给出改法、发布说明和源码链接。
 ```
 
 </details>
