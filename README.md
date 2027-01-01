@@ -49,20 +49,20 @@
 把下面的提示词复制给支持 Skills 的 Agent。
 
 ```text
-请帮我安装 github-diaocha。
-https://github.com/IIMovoMII/github-diaocha
-
-请安装到你的用户级 Skills 目录。
-装好后，请验证安装结果并告诉我怎么调用。
+请从 GitHub 把
+IIMovoMII/github-diaocha
+安装到用户级 Skills 目录。
+装好后请验证，并教我怎么用。
 ```
 
 <details>
 <summary><strong>更新提示词与工具要求</strong></summary>
 
 ```text
-请检查 github-diaocha 有没有新版本。
-如果有，请按原安装方式更新，保留本地修改。
-更新后，确认这个 Skill 仍然可以调用。
+请检查 github-diaocha
+是否有新版本。
+如有，请按原方式更新，
+保留本地修改并验证能否调用。
 ```
 
 默认只读，可使用助手已有的 GitHub 工具或公开网页。运行 [PowerShell 查询示例](references/github.md) 需要先登录 GitHub CLI。
