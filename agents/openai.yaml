@@ -1,0 +1,6 @@
+interface:
+  display_name: "github-diaocha"
+  short_description: "查找和比较公开 GitHub 项目，核实版本能力，定位可复用源码"
+  default_prompt: "用 $github-diaocha 调研适合我当前需求的 GitHub 项目，说明推荐理由和限制，附上证据链接。"
+policy:
+  allow_implicit_invocation: true
